@@ -1,0 +1,38 @@
+/* ==================== 高亮样式 ==================== */
+
+/* 候选人卡片高亮 */
+.boss-marker-highlight {
+  border: 2px solid rgba(76, 175, 80, 0.6) !important;
+  background-color: rgba(232, 245, 233, 0.3) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 2px 8px rgba(76, 175, 80, 0.1) !important;
+  transition: border-color 0.3s, background-color 0.3s, box-shadow 0.3s !important;
+}
+
+.boss-marker-highlight:hover {
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.2) !important;
+}
+
+/* 角标动画 */
+.boss-marker-badge {
+  animation: boss-marker-fadeIn 0.3s ease-out;
+}
+
+@keyframes boss-marker-fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 高亮卡片内的学校名称加强显示 */
+.boss-marker-highlight [class*="edu"],
+.boss-marker-highlight [class*="education"],
+.boss-marker-highlight [class*="school"] {
+  color: #2e7d32 !important;
+  font-weight: 600 !important;
+}

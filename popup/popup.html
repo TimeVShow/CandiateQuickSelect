@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOSS候选人标注</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- 头部 -->
+    <header class="header">
+      <h1 class="title">候选人标注</h1>
+      <div class="header-actions">
+        <label class="toggle">
+          <input type="checkbox" id="enableToggle" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </header>
+
+    <!-- 状态提示 -->
+    <div class="status-bar">
+      <span id="statusText" class="status-text">已启用</span>
+      <span id="matchCount" class="match-count">0 所院校</span>
+    </div>
+
+    <!-- 院校列表 -->
+    <section class="section">
+      <div class="section-header">
+        <h2>目标院校列表</h2>
+        <div class="section-actions">
+          <button id="importBtn" class="btn btn-sm" title="导入配置">导入</button>
+          <button id="exportBtn" class="btn btn-sm" title="导出配置">导出</button>
+        </div>
+      </div>
+
+      <!-- 添加 -->
+      <div class="add-row">
+        <input type="text" id="newUniInput" placeholder="输入院校名称，回车添加" class="input">
+        <button id="addBtn" class="btn btn-primary btn-sm">添加</button>
+      </div>
+
+      <!-- 院校列表 -->
+      <ul id="uniList" class="uni-list"></ul>
+      <div id="emptyHint" class="empty-hint">暂无目标院校，请添加或导入配置</div>
+    </section>
+
+    <!-- 应届生筛选 -->
+    <section class="section">
+      <div class="section-header">
+        <h2>应届生筛选</h2>
+        <label class="toggle">
+          <input type="checkbox" id="gradToggle">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <div class="add-row">
+        <input type="text" id="gradInput" placeholder="届别关键词，逗号分隔，如 27届,2027届" class="input">
+        <button id="gradApplyBtn" class="btn btn-primary btn-sm">应用</button>
+      </div>
+    </section>
+
+    <!-- 高亮样式配置 -->
+    <section class="section">
+      <h2>高亮样式</h2>
+      <div class="style-row">
+        <label>背景色</label>
+        <input type="color" id="highlightColor" value="#e8f5e9">
+      </div>
+      <div class="style-row">
+        <label>边框色</label>
+        <input type="color" id="borderColor" value="#4caf50">
+      </div>
+      <div class="style-row">
+        <label>角标文字</label>
+        <input type="text" id="badgeText" value="目标院校" class="input input-sm">
+      </div>
+      <button id="applyStyleBtn" class="btn btn-primary btn-full">应用样式</button>
+    </section>
+
+    <!-- 诊断 -->
+    <section class="section">
+      <div class="section-header">
+        <h2>页面诊断</h2>
+        <button id="diagnoseBtn" class="btn btn-sm btn-primary">诊断</button>
+      </div>
+      <div id="diagnoseResult" class="diagnose-result">
+        <span class="diagnose-hint">点击诊断检查当前页面匹配情况</span>
+      </div>
+    </section>
+
+    <!-- 操作 -->
+    <footer class="footer">
+      <button id="resetBtn" class="btn btn-danger btn-full">恢复默认配置</button>
+    </footer>
+  </div>
+
+  <!-- 隐藏的文件输入 -->
+  <input type="file" id="fileInput" accept=".json" style="display:none;">
+
+  <script src="popup.js"></script>
+</body>
+</html>

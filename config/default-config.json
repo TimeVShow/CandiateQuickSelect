@@ -1,0 +1,25 @@
+{
+  "targetUniversities": [
+    "清华大学",
+    "北京大学",
+    "复旦大学",
+    "上海交通大学",
+    "浙江大学",
+    "中国科学技术大学",
+    "南京大学",
+    "哈尔滨工业大学",
+    "西安交通大学",
+    "武汉大学",
+    "华中科技大学",
+    "中山大学",
+    "同济大学",
+    "北京航空航天大学",
+    "中国人民大学"
+  ],
+  "highlightColor": "#e8f5e9",
+  "borderColor": "#4caf50",
+  "badgeText": "目标院校",
+  "enabled": true,
+  "requireGraduation": false,
+  "graduationKeywords": []
+}

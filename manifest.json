@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "BOSS直聘候选人标注",
+  "version": "1.0.0",
+  "description": "在BOSS直聘候选人搜索列表页自动高亮标记来自目标院校的候选人，提高沟通效率。",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*.zhipin.com/*",
+    "*://*.kanzhun.com/*"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "BOSS候选人标注",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.zhipin.com/*",
+        "*://*.kanzhun.com/*"
+      ],
+      "js": ["content/content.js"],
+      "css": ["content/content.css"],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
