@@ -14,6 +14,7 @@ const DEFAULT_CONFIG = {
   borderColor: '#4caf50',
   badgeText: '目标院校',
   enabled: true,
+  requireAllDegrees: true,
   requireGraduation: false,
   graduationKeywords: [],
 };
@@ -41,6 +42,7 @@ const diagnoseResult = document.getElementById('diagnoseResult');
 const gradToggle = document.getElementById('gradToggle');
 const gradInput = document.getElementById('gradInput');
 const gradApplyBtn = document.getElementById('gradApplyBtn');
+const allDegreeToggle = document.getElementById('allDegreeToggle');
 
 // ==================== 初始化 ====================
 async function init() {
@@ -57,6 +59,11 @@ async function loadConfig() {
     const result = await chrome.storage.sync.get('bossMarkerConfig');
     if (result.bossMarkerConfig) {
       currentConfig = { ...DEFAULT_CONFIG, ...result.bossMarkerConfig };
+      // 旧版本留下的配置项，已被 requireAllDegrees 取代
+      if ('requireBothDegrees' in currentConfig) {
+        delete currentConfig.requireBothDegrees;
+        await chrome.storage.sync.set({ bossMarkerConfig: currentConfig });
+      }
     }
   } catch (e) {
     console.warn('[BOSS标注] 加载配置失败', e);
@@ -78,6 +85,7 @@ function renderAll() {
   renderUniList();
   renderStyles();
   renderGradFilter();
+  renderAllDegree();
 }
 
 function renderToggle() {
@@ -119,6 +127,10 @@ function renderStyles() {
 function renderGradFilter() {
   gradToggle.checked = currentConfig.requireGraduation;
   gradInput.value = (currentConfig.graduationKeywords || []).join(', ');
+}
+
+function renderAllDegree() {
+  allDegreeToggle.checked = currentConfig.requireAllDegrees !== false;
 }
 
 // ==================== 事件处理 ====================
@@ -183,6 +195,7 @@ fileInput.addEventListener('change', async (e) => {
     }
 
     currentConfig = { ...DEFAULT_CONFIG, ...imported };
+    delete currentConfig.requireBothDegrees; // 旧版本留下的配置项，已被 requireAllDegrees 取代
     await saveConfig();
     renderAll();
     showToast(`成功导入 ${currentConfig.targetUniversities.length} 所院校`);
@@ -233,6 +246,13 @@ gradToggle.addEventListener('change', async () => {
   showToast(gradToggle.checked ? '已启用应届生筛选' : '已关闭应届生筛选');
 });
 
+// 所有学历都命中开关
+allDegreeToggle.addEventListener('change', async () => {
+  currentConfig.requireAllDegrees = allDegreeToggle.checked;
+  await saveConfig();
+  showToast(allDegreeToggle.checked ? '所有学历都来自目标院校才标注' : '任一学历来自目标院校即标注');
+});
+
 // 应用应届生关键词
 gradApplyBtn.addEventListener('click', async () => {
   const raw = gradInput.value;
@@ -265,6 +285,21 @@ function renderDiagnose(info) {
 
   html += `<div class="diagnose-item"><strong>自身frame:</strong> ${info.isTop ? '顶层' : '子frame'} | 元素:${info.selfElements} | 文本长度:${info.selfTextLen}</div>`;
   html += `<div class="diagnose-item" style="font-size:11px">院校: ${info.configUnis}所 | 应届生筛选: ${info.requireGrad ? '开(' + (info.gradKeywords||[]).join(',') + ')' : '关'}${info.gradFiltered ? ' | 过滤掉: ' + info.gradFiltered + '个' : ''}</div>`;
+  if (info.allDegreesMode !== undefined) {
+    html += `<div class="diagnose-item" style="font-size:11px">学历条件: ${info.allDegreesMode ? '所有学历都须来自目标院校' : '任一学历来自目标院校'}${info.degreeFiltered ? ' | 学历不符未标注: ' + info.degreeFiltered + '人' : ''}</div>`;
+  }
+  if (info.debugCandidates && info.debugCandidates.length) {
+    html += `<div class="diagnose-item" style="font-size:10px;margin-top:2px"><strong>学历判定 (${info.debugCandidates.length}):</strong></div>`;
+    info.debugCandidates.forEach((c, i) => {
+      const cls = c.ok ? 'diagnose-success' : 'diagnose-warn';
+      html += `<div class="diagnose-item ${cls}" style="font-size:10px">[${i+1}] ${c.ok ? '标注' : '不标注'}`;
+      if (c.reason) html += ` - ${escapeHtml(c.reason)}`;
+      html += `</div>`;
+      c.entries.forEach(e => {
+        html += `<div class="diagnose-item" style="font-size:10px;color:#999">&nbsp;&nbsp;&nbsp;&nbsp;${escapeHtml(e)}</div>`;
+      });
+    });
+  }
   if (info.gradKeywordsFound !== undefined) {
     if (info.gradKeywordsFound.length) {
       html += `<div class="diagnose-item diagnose-success" style="font-size:11px">页面文本中找到: ${info.gradKeywordsFound.join(', ')}</div>`;
@@ -301,6 +336,7 @@ function renderDiagnose(info) {
   if (info.noCardFound) skipReasons.push(`未找到卡片: ${info.noCardFound}`);
   if (info.gradFiltered) skipReasons.push(`应届生过滤: ${info.gradFiltered}`);
   if (info.dupSkipped) skipReasons.push(`去重跳过: ${info.dupSkipped}`);
+  if (info.degreeFiltered) skipReasons.push(`学历不符: ${info.degreeFiltered}`);
   if (skipReasons.length) {
     html += `<div class="diagnose-item" style="font-size:11px;margin-top:2px">跳过: ${skipReasons.join(' | ')}</div>`;
   }
