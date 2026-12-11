@@ -569,13 +569,15 @@
     const existing = card.querySelector('.boss-marker-badge');
     if (existing) existing.remove();
 
+    // 角标的层级为 9：高于卡片内部的小图标（页面上最高为 9），低于页面的下拉菜单、弹窗和遮罩（从 10 起，对话框遮罩为 1002）。
+    // 这样页面盖上一层遮罩时，角标会和高亮框一起变暗，不会一直浮在遮罩上面。
     const badge = document.createElement('div');
     badge.className = 'boss-marker-badge';
     badge.textContent = config.badgeText;
     badge.style.cssText =
       'position:absolute;top:6px;right:6px;background:rgba(76,175,80,0.85);' +
       'color:#fff;font-size:11px;padding:2px 8px;border-radius:3px;' +
-      'z-index:9999;pointer-events:none;font-weight:500;';
+      'z-index:9;pointer-events:none;font-weight:500;';
     card.appendChild(badge);
   }
 
