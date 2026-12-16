@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "BOSS直聘候选人标注",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "在BOSS直聘候选人搜索列表页自动高亮标记来自目标院校的候选人，提高沟通效率。",
   "permissions": [
     "storage"

@@ -132,6 +132,11 @@ body {
   color: #1a1a1a;
 }
 
+.section-desc {
+  font-size: 12px;
+  color: #999;
+}
+
 /* ==================== 按钮 ==================== */
 .btn {
   display: inline-flex;

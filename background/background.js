@@ -14,6 +14,7 @@ const DEFAULT_CONFIG = {
   borderColor: '#4caf50',
   badgeText: '目标院校',
   enabled: true,
+  requireAllDegrees: true,
   requireGraduation: false,
   graduationKeywords: [],
 };
